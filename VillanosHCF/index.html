@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+  <html lang="es">
     <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta charset="UTF-8">
@@ -7,155 +7,109 @@
         <meta name="description" content="Página oficial de la faction Villanos HCF y KitMap. Descarga el Texturepack VillanoSPACK Darkness, revisa la lista de miembros y únete a nuestro Discord.">
         <meta property="og:title" content="Villanos HCF | Faction & Resource Packs">
         <meta property="og:description" content="Conoce a los miembros oficiales de la faction Villanos y descarga nuestros Texture Packs exclusivos.">
-        <meta property="og:image" content="https://spydchata.github.io/VillanosHCF/imagenes/logo.png">
+        <meta property="og:image" content="https://spydchata.github.io/VillanosHCF/imagenes/logo2.png">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-        <link rel="stylesheet" href="css/styles.css">
+        <link rel="stylesheet" href="nav/nav.css">
         <link rel="stylesheet" href="css/menu.css">
-        <link rel="icon" type="image/png" href="imagenes/logo.png">
+        <link rel="icon" type="image/png" href="imagenes/logovillanos.png">
         <meta name="google-site-verification" content="eXXKyiiCdZIowhsiGapTko6-Vu7EUqHffFmbCMJHEHw" />
     </head>
     <body>
          <header class="header">
             <nav class="navbar">
                 <div class="logo">
-                    <img src="imagenes/logo.png" alt="Logo villanos">
+                    <img src="imagenes/logovillanos.png" alt="Logo villanos">
                     <div class="logo-texto">
                         <h2>Villanos</h2>
                         <span>KitMap Pots</span>
                     </div>
                 </div>
                 <ul class="menu">
-                    <li><a href="" class="activo"><i class="bi bi-house-door-fill"></i> Inicio</a></li>
+                    <li><a href="." class="activo"><i class="bi bi-house-door-fill"></i> Inicio</a></li>
                     <li><a href="miembros/"><i class="bi bi-people-fill"></i> Miembros</a></li>
                     <li><a href="resourcepack/"><i class="bi bi-box-seam-fill"></i> Resource Pack</a></li>
-                    <li><a href="guerra/"><i class="bi bi-shield-shaded"></i> Guerra</a></li>
-                    <li><a href="blacklist/"><i class="bi bi-slash-circle"></i> Black List</a></li>
-                    <li><a href="media/"><i class="bi bi-camera-video-fill"></i> Media</a></li>
                 </ul>
                 <div class="boton-header">
-                    <a href="https://discord.gg/R7msZaRUUe" target="_blank" class="btn-discord" rel="noopener">
-                        <i class="bi bi-discord"></i>Unirse
+                    <a href="layer/signup/" target="_blank" class="btn-crear" rel="noopener">
+                        Crear cuenta
+                    </a>
+                    <a href="layer/signin/" target="_blank" class="btn-iniciar" rel="noopener">
+                        Iniciar sesión
                     </a>
                 </div>
             </nav>
          </header>
-         <main class="contenedor-principal animar-entrada">
-            <section class="hero">
-                <div class="bienvenida">
-                    <span class="badge-sub">
-                        <i class="bi bi-shield-lock-fill"></i> KITMAP FACTION
-                    </span>
-
-                    <div class="titulos">
-                        <h2>UNIDOS SOMOS</h2>
-                        <h1>VILLANOS</h1>
-                    </div>
-
-                    <p class="descripcion">
-                        Una Faction basada en lealtad y ánimo competitivo
-                    </p>
-                    <div class="botones-hero">
-                        <a href="https://discord.gg/R7msZaRUUe" target="_black" class="btn-principal">
-                            <i class="bi bi-discord"></i> Unirme a VILLANOS
+         <main>
+            <div class="inicio">
+                <div class="title">
+                    <h1>Bienvenido a la Faction <sp-t>Villanos</sp-t></h1>
+                    <p>Una faction hecha para jugadores que solo quieren pasar el rato</p>
+                    <div class="botones">
+                        <a href="https://discord.gg/KmVA6ZudBA" target="_blank" class="btn-discord" rel="noopener noreferrer">
+                            <i class="bi bi-discord"></i> Unirse al Discord
                         </a>
-                        <a href="resourcepack/" class="btn-secundario">
-                            <i class="bi bi-download"></i>Textures
+                        <a href="resourcepack/" class="btn-resource" rel="noopener noreferrer">
+                            <i class="bi bi-download"></i> Resource Packs
                         </a>
                     </div>
-
-                    <div class="estado">
-                        <span class="status-indicator">
-                            <i class="bi bi-circle-fill"></i> Actualmente reclutando
-                        </span>
-                        <span class="server-tag">
-                            <i class="bi bi-controller"></i> SoloLegends
-                        </span>
+                    <div class="minitexto">
+                        <p-mini><i class="bi bi-circle-fill" id="activo"></i> KitMap Pots - Actualmente llenos</p-mini>
                     </div>
                 </div>
-                <div class="mvp-card">
-                    <div class="mvp-header">
-                        <i class="bi bi-trophy-fill"></i>
-                        <span>Mejor jugador del mapa #38</span>
-                    </div>
-
-                    <div class="player-info">
-                        <div class="avatar-box">
-                            <img src="https://mc-heads.net/avatar/_FARC/100" alt="Skin jugador">
+                <div class="content">
+                    <div class="cards">
+                        <div class="player-head">
+                            <img src="https://mc-heads.net/avatar/spydcha_ta/100" alt="Cabeza de jugador">
+                            <p-i>Spydcha_TA</p-i>
                         </div>
-                        <h3>_FARC</h3>
-                    </div>
-                    <div class="stats-grid">
-                        <div class="stat-box">
-                            <span class="stat-label">Kills</span>
-                            <span class="stat-value">449</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-label">Muertes</span>
-                            <span class="stat-value">126</span>
+                        <div class="text-card">
+                            <h2>Lider de la faction...</h2>
+                            <p>El lider de la faction es un jugador experimentado que guía a los miembros en las batallas</p>
                         </div>
                     </div>
                 </div>
-            </section>
-            <section class="caracteristicas">
-                <div class="caracteristicas-grid">
-                    <div class="caracteristica">
-                        <div class="caracteristica-icono">
-                            <i class="bi bi-shield-fill"></i>
-                        </div>
-                        <div class="caracteristica-contenido">
-                            <h3>Siempre proteger a las clases:</h3>
-                            <p>Las clases son uno de los roles de apoyo mas importantes. Pues apoyan a los diamantes y ayudan a hacer daño extra a los enemigos.</p>
-                        </div>
-                    </div>
-                    <div class="caracteristica">
-                        <div class="caracteristica-icono">
-                            <i class="bi bi-flag-fill"></i>
-                        </div>
-                        <div class="caracteristica-contenido">
-                            <h3>Escuchar al rango alto</h3>
-                            <p>Escuchar al lider, colider o al que esté al mando nos hace una faction mas organizada y nos ayuda a mejorar poco a poco.</p>
-                        </div>
-                    </div>
-                    <div class="caracteristica">
-                        <div class="caracteristica-icono">
-                            <i class="bi bi-shield-fill"></i>
-                        </div>
-                        <div class="caracteristica-contenido">
-                            <h3>Mostrar lo mejor de tí:</h3>
-                            <p>No te contengas... Siempre muestra lo mejor de ti sin importar la situación. Al final el enemigo tampoco se contendra.</p>
-                        </div>
+            </div>
+            <div class="caracteristicas">
+                <div class="carac">
+                    <i class="bi bi-shield-fill"></i>
+                    <div class="text-content">
+                        <h3>Proteger a las clases</h3>
+                        <p>Las clases son uno de los roles de apoyo mas importantes. Pues apoyan a los diamantes y ayudan a hacer daño extra a los enemigos.</p>
                     </div>
                 </div>
-            </section>
-            <section class="modos">
-                <h2>Modos que se juegan</h2>
-                <div class="modos-grid">
-                    <div class="modo">
-                        <div class="modo-icon">
-                            <i class="bi bi-fire"></i>
-                        </div>
-                        <div class="modo-desc">
-                            <h3>KitMap</h3>
-                            <p>Pelea de factions en un mundo donde los kits pueden llegar a ser ilimitados, el DTR regenera mas rapido y no hay deathban</p>
-                        </div>
-                        <div class="modo-tag">
-                            <span>Activos</span>
-                        </div>
-                    </div>
-                    <div class="modo">
-                        <div class="modo-icon">
-                            <i class="bi bi-flag"></i>
-                        </div>
-                        <div class="modo-desc">
-                            <h3>HCF</h3>
-                            <p>Pelea de factions <strong>HARDCORE</strong>, los kits son dificiles de conseguir, el DTR tarda casi 1 hora en regenerar y si mueres solo podras salir matando enemigos</p>
-                        </div>
-                        <div class="modo-tag inactivo">
-                            <span>Inactivos</span>
-                        </div>
+                <div class="carac">
+                    <i class="bi bi-flag-fill"></i>
+                    <div class="text-content">
+                        <h3>Escuchar al rango alto</h3>
+                        <p>Escuchar al lider, colider o al que esté al mando nos hace una faction mas organizada y nos ayuda a mejorar poco a poco.</p>
                     </div>
                 </div>
-            </section>
+                <div class="carac">
+                    <i class="bi bi-award-fill"></i>
+                    <div class="text-content">
+                        <h3>Mostrar lo mejor de tí:</h3>
+                        <p>No te contengas... Siempre muestra lo mejor de ti sin importar la situación. Al final el enemigo tampoco se contendra.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modos">
+                <div class="modo">
+                    <i class="bi bi-lightning-fill"></i>
+                    <div class="text-content">
+                        <h3>KitMap</h3>
+                        <p>Pelea de factions en un mundo donde los kits pueden llegar a ser ilimitados, el DTR regenera mas rapido y no hay deathban</p>
+                    </div>
+                </div>
+                <div class="modo">
+                    <i class="bi bi-heart-fill"></i>
+                    <div class="text-content">
+                        <h3>HCF</h3>
+                        <p>Pelea de factions HARDCORE, los kits son dificiles de conseguir, el DTR tarda casi 1 hora en regenerar y si mueres solo podras salir matando enemigos</p>
+                    </div>
+                </div>
+            </div>
          </main>
+        <script src="scripts/config.js"></script>
+        <script src="scripts/session-ui.js"></script>
     </body>
 </html>

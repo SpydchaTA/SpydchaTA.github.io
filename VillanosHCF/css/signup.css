@@ -1,0 +1,61 @@
+body {
+    background: linear-gradient(to right, #0c0013, #00030c);
+    color: #ffffff;
+}
+.login-box {
+    width: 600px;
+    height: 400px;
+    padding: 40px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(to bottom right, #050505a2, #0c0c0c);
+    text-align: center;
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+}
+span {
+    color: #ff0077;
+    font-size: 20px;
+}
+a {
+    color: #00e1ff;
+    font-size: 20px;
+    transition: all ease 0.3s;
+}
+input {
+    background: linear-gradient(to right, #0e0e0e, #0e0e0e);
+    padding: 13px;
+    margin: 10px 0;
+    font-size: 20px;
+    color: #ffffff;
+    border: 1px solid #00000000;
+    box-shadow: 0 0 5px #292929;
+    border-radius: 40px;
+}
+.user-box {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    font-size: 30px;
+    flex-direction: column;
+}
+.submit {
+    background-color: #727272;
+    color: #ffffff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all ease 0.3s;
+}
+.submit:hover {
+    background-color: #ff0077;
+    color: #ffffff;
+    transform: scale(1.1);
+} 
