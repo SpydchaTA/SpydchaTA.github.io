@@ -1,3 +1,26 @@
+const CACHE_KEY = "villanos_members_cache";
+const CACHE_TTL = 5 * 60 * 1000; // 5 minutos
+
+async function fetchFactionMembers() {
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+    if (cached && Date.now() - cached.ts < CACHE_TTL) {
+      return cached.members;
+    }
+  } catch {}
+
+  const res = await fetch(`${API_BASE_URL}/api/members`);
+  if (!res.ok) throw new Error("Error cargando miembros");
+  const data = await res.json();
+  const members = data.members || [];
+
+  try {
+    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), members }));
+  } catch {}
+
+  return members;
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   const grid = document.querySelector(".jugadores-grid");
   if (!grid) return;
@@ -28,11 +51,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   };
 
   try {
-    const res = await fetch(`${API_BASE_URL}/api/members`);
-    if (!res.ok) throw new Error("Error cargando miembros");
-
-    const data = await res.json();
-    const members = data.members || [];
+    const members = await fetchFactionMembers();
 
     // Actualizar estadísticas (solo Miembros y Co-líderes; el Líder queda fijo como en el HTML)
     if (statTexts.length >= 2) {

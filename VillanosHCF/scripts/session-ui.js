@@ -50,6 +50,20 @@ function getRoleInfo(rawRole, inFaction) {
   return inFaction ? ROLE_CONFIG.miembro : ROLE_CONFIG.usuario;
 }
 
+const SESSION_SYNC_INTERVAL_MS = 15 * 60 * 1000; // 15 minutos
+
+function isTokenLocallyValid(token) {
+  try {
+    const parts = token.split(".");
+    if (parts.length !== 3) return false;
+    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const payload = JSON.parse(atob(base64));
+    return Boolean(payload.exp && Date.now() < payload.exp);
+  } catch {
+    return false;
+  }
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   const headerActions = document.querySelector(".boton-header");
   if (!headerActions) return;
@@ -57,13 +71,22 @@ document.addEventListener("DOMContentLoaded", async () => {
   const token = getToken();
   let user = getStoredUser();
 
-  if (!token || !user) {
+  // 1. Si no hay sesión o el JWT ya expiró por fecha, limpiamos sin gastar peticiones
+  if (!token || !user || !isTokenLocallyValid(token)) {
+    if (token || user) clearSession();
     applyRolePermissions(null);
     return;
   }
 
+  // 2. Pintamos la UI al instante desde localStorage
   renderLoggedUser(headerActions, user);
   applyRolePermissions(user);
+
+  // 3. Revisamos cuándo fue la última sincronización con Cloudflare
+  const lastSync = Number(localStorage.getItem("villanos_last_sync") || 0);
+  const needsSync = Date.now() - lastSync > SESSION_SYNC_INTERVAL_MS;
+
+  if (!needsSync) return; // Ahorra la petición al Worker
 
   try {
     const res = await fetch(`${API_BASE_URL}/api/me`, {
@@ -79,6 +102,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const data = await res.json();
     if (data.user) {
       saveSession(token, data.user);
+      localStorage.setItem("villanos_last_sync", String(Date.now()));
       renderLoggedUser(headerActions, data.user);
       applyRolePermissions(data.user);
     }
