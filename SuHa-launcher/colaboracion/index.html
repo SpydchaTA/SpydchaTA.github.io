@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/nav.css">
+    <link rel="icon" type="image/png" href="../imagenes/nuevologo.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Su-Ha Launcher</title>
+</head>
+<body id="co">
+    <header>
+        <div class="nav">
+            <div class="nav-links">
+                <a href="../">Inicio</a>
+                <a href="../eventos/">Eventos</a>
+                <a href="../dudas/">Dudas</a>
+                <a href="../blog/">Blog</a>
+                <a href="../colaboracion/" class="active">Colaboración</a>
+            </div>
+            <div class="logo">
+                <img src="../imagenes/nuevologo.png" alt="Logo de SuHa Launcher">
+                <div class="logo-text">
+                    <h2>Su-Ha Client CO</h2>
+                </div>
+            </div>
+            <div class="nav-button">
+                <a href="../index.html">Descargar Su-Ha Launcher</a>
+            </div>
+        </div>
+    </header>
+    <main class="colaboracion-main">
+        <h1>Colabora con nosotros</h1>
+        <div class="botones">
+                    <div class="boton-cliente">
+                        <a href="descargas.html" class="btn" id="a2-p"><i class="bi bi-windows"></i> Descargar versión más reciente</a>
+                    </div>
+                </div>
+        <div class="texto-colaboracion">
+        <p>¿Tienes un evento por realizar? Nosotros podemos ayudarte a distribuir el modpack a tus jugadores en un solo click. Gente premium y no premium disfrutarán del contenido por igual.</p>
+        <p>Si quieres colaborar con nosotros, sigue estos pasos:
+            <ul>
+                <li>Entra a nuestro discord y abre un ticket</li>
+                <li>En el ticket especifica los detalles del evento y tu modpack: Nombre, Versión, Modloader (forge o fabric) y fecha de inicio del evento.</li>
+                <li>Instala el launcher y nosotros te asignaremos un codigo de evento.</li>
+                <li>Distribuye el evento a los jugadores con el cliente</li>
+            </ul>
+        </p>
+        </div>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <div class="social-icons">
+                <a href="https://discord.gg/3Bvrer5R3n"><i class="bi bi-discord"></i></a>
+                <a href="https://x.com/SuHaSporeStdos"><i class="bi bi-twitter-x"></i></a>
+            </div>
+        </div>
+    </footer>
+</body>
+<script>
+                async function obtenerUltimaVersion() {
+        try {
+        const response = await fetch(
+            "https://api.github.com/repos/SpydchaTA/spore-client-releases/releases/latest"
+        );
+
+        const data = await response.json();
+
+        const exe = data.assets.find(asset =>
+            asset.name.endsWith(".exe") &&
+            !asset.name.endsWith(".exe.blockmap")
+        );
+
+        if (exe) {
+            const boton = document.getElementById("a2-p");
+
+            boton.href = exe.browser_download_url;
+            boton.textContent =
+                `Instalar cliente de colaboración`;
+        }
+    } catch (error) {
+        console.error("Error obteniendo la release:", error);
+    }
+}
+
+
+obtenerUltimaVersion();
+</script>
